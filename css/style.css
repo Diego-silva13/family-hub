@@ -1,0 +1,396 @@
+/**
+ * css/style.css — Estilos Globais do FamilyHub
+ * ════════════════════════════════════════════════════════
+ * Contém: layout, componentes, calendário e responsividade
+ * (mobile.css foi integrado aqui — não há mais arquivo separado)
+ *
+ * BREAKPOINTS:
+ *   < 480px   → Mobile pequeno
+ *   480-768px → Mobile normal
+ *   769-1024px → Tablet
+ *   > 1024px  → Desktop
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ══════════════════════════════════════════════════════════
+   VARIÁVEIS DE CORES
+   ══════════════════════════════════════════════════════════ */
+:root {
+    --bg-body:       #F3F4F6;
+    --sidebar-bg:    #1e3a8a;
+    --sidebar-width: 260px;
+    --primary-blue:  #2563EB;
+    --accent-green:  #10B981;
+    --text-dark:     #1F2937;
+    --text-muted:    #6B7280;
+    --white:         #ffffff;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BASE
+   ══════════════════════════════════════════════════════════ */
+body {
+    background-color: var(--bg-body);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ESTRUTURA PRINCIPAL
+   ══════════════════════════════════════════════════════════ */
+.d-flex-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SIDEBAR (MENU LATERAL)
+   ══════════════════════════════════════════════════════════ */
+.sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    color: white;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 30px 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar ul.components {
+    padding: 20px 0;
+    list-style: none;
+    flex-grow: 1;
+}
+
+.sidebar ul li a {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    border-left-color: var(--accent-green);
+}
+
+.logout-link {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.logout-link a { color: #fca5a5 !important; }
+
+/* ══════════════════════════════════════════════════════════
+   CONTEÚDO PRINCIPAL
+   ══════════════════════════════════════════════════════════ */
+.content-area {
+    width: 100%;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* ══════════════════════════════════════════════════════════
+   LOGIN / CADASTRO
+   ══════════════════════════════════════════════════════════ */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.card-auth {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 450px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CARDS E COMPONENTES
+   ══════════════════════════════════════════════════════════ */
+.card-custom {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: none;
+    height: 100%;
+}
+
+.stat-value  { font-size: 2.2rem; font-weight: 800; color: var(--text-dark); margin: 0; }
+.stat-label  { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+.icon-box {
+    width: 50px; height: 50px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+}
+.bg-blue  { background: #eff6ff; color: var(--primary-blue); }
+.bg-green { background: #ecfdf5; color: var(--accent-green); }
+.bg-red   { background: #fef2f2; color: #ef4444; }
+
+.activity-item { transition: all 0.3s ease; }
+.activity-item:hover { background-color: #f9fafb; }
+
+/* Reset de margem Bootstrap */
+.row { margin-bottom: 0 !important; }
+
+/* Utilitários */
+.overflow-hidden  { overflow: hidden !important; }
+.overflow-y-auto  { overflow-y: auto !important; }
+.d-md-none        { display: none; }
+
+@media (max-width: 768px) {
+    .d-md-none { display: block !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   CALENDÁRIO
+   ══════════════════════════════════════════════════════════ */
+#calendar-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 8px;
+}
+
+#calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    background: #fff;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+}
+
+#calendar-grid > div {
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.calendar-day {
+    background: #fafafa;
+    border-radius: 6px;
+    padding: 6px 4px;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.calendar-day:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+}
+
+.calendar-day .day-number    { font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
+.calendar-day .event-badge   { padding: 2px 5px; border-radius: 999px; font-size: 0.75rem; display: inline-block; }
+.calendar-day .holiday-badge { background: #fff1f2; color: #991b1b; padding: 2px 5px; border-radius: 4px; font-size: 0.7rem; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.calendar-day.today          { border: 2px solid rgba(59,130,246,0.3); background: #eff6ff; }
+
+#calendar-grid > div.cal-header {
+    background: transparent;
+    padding: 6px 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: #555;
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.cal-event-item {
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: #eef2ff;
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    margin-bottom: 3px;
+    min-width: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVIDADE — MOBILE PEQUENO (< 480px)
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    /* Inputs 16px+ para evitar zoom automático no iOS */
+    input, textarea, select {
+        font-size: 16px !important;
+    }
+
+    /* Touch targets mínimos recomendados (44x44px) */
+    button, .btn, a.btn,
+    input[type="button"], input[type="submit"] {
+        min-height: 44px !important;
+        padding: 12px 14px !important;
+    }
+
+    /* Sidebar escondida com animação */
+    .sidebar {
+        position: fixed !important;
+        left: -100% !important;
+        width: 260px !important;
+        height: 100vh !important;
+        top: 0 !important;
+        z-index: 9998 !important;
+        transition: left 0.3s ease !important;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    }
+    .sidebar.active { left: 0 !important; }
+
+    .content-area {
+        width: 100% !important;
+        padding: 12px !important;
+        margin-left: 0 !important;
+    }
+
+    .card-custom { padding: 12px; margin-bottom: 12px; border-radius: 8px; }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.1rem; }
+    h4, h5, h6 { font-size: 1rem; }
+
+    table { font-size: 12px; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .modal-content, .modal-box {
+        width: 90vw !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+        border-radius: 16px 16px 0 0;
+    }
+
+    #calendar-grid { gap: 3px !important; padding: 5px !important; }
+    .calendar-day  { min-height: 45px; padding: 3px 2px; font-size: 11px; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVIDADE — MOBILE NORMAL (480px - 768px)
+   ══════════════════════════════════════════════════════════ */
+@media (min-width: 480px) and (max-width: 768px) {
+
+    input, textarea, select { font-size: 16px !important; }
+
+    button, .btn, a.btn {
+        min-height: 44px !important;
+        padding: 12px 16px !important;
+    }
+
+    .content-area { padding: 14px !important; }
+    .card-custom  { padding: 14px; margin-bottom: 14px; }
+
+    .sidebar {
+        position: fixed !important;
+        left: -100% !important;
+        width: 260px !important;
+        top: 0 !important;
+        height: 100vh !important;
+        z-index: 9998 !important;
+        transition: left 0.3s ease !important;
+    }
+    .sidebar.active { left: 0 !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVIDADE — TABLET (769px - 1024px)
+   ══════════════════════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .sidebar {
+        position: relative !important;
+        left: auto !important;
+        width: 220px !important;
+        min-width: 220px !important;
+        max-width: 220px !important;
+        height: auto !important;
+    }
+
+    .content-area { flex: 1; padding: 18px !important; }
+
+    input, textarea, select { font-size: 16px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVIDADE — DESKTOP (> 1024px)
+   ══════════════════════════════════════════════════════════ */
+@media (min-width: 1025px) {
+
+    /* Sidebar normal em desktop */
+    .sidebar {
+        position: sticky !important;
+        left: auto !important;
+        width: 260px !important;
+        min-width: 260px !important;
+        max-width: 260px !important;
+        top: 0 !important;
+        height: 100vh !important;
+    }
+
+    /* Botão hamburger escondido em desktop */
+    #sidebarCollapse { display: none !important; }
+
+    .content-area { padding: 30px !important; }
+
+    #calendar-grid { gap: 4px !important; }
+    .calendar-day  { min-height: 80px; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   ACESSIBILIDADE
+   ══════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    .sidebar { transition: none; }
+    .activity-item { transition: none; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   PRO FEATURES — Estilos adicionais para funcionalidades pro
+   ══════════════════════════════════════════════════════════ */
+.sidebar .components .pro-label {
+    padding: 6px 20px;
+    color: rgba(255,255,255,.4);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
